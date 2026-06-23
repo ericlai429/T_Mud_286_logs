@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上古超級電腦 286 大事記</title>
+  <style>
+    body {
+      background-color: #012b10;
+      color: #39ff14;
+      font-family: 'Courier New', Courier, monospace;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      border-bottom: 2px solid #39ff14;
+      padding-bottom: 10px;
+    }
+    .log-entry {
+      margin-bottom: 30px;
+      border: 1px dashed #39ff14;
+      padding: 15px;
+      border-radius: 5px;
+      background-color: rgba(0, 0, 0, 0.2);
+    }
+    .log-header {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      border-bottom: 1px dotted #39ff14;
+      padding-bottom: 5px;
+    }
+    .log-date {
+      float: right;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+    ul {
+      list-style-type: square;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .crt-effect {
+      text-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="crt-effect">?? [上古超級電腦 286] 系統日誌與大事記</h1>
+  <div style="text-align: center; margin-bottom: 20px;">
+    ROM BIOS (C) 1985 IBM CORPORATION<br>
+    T-MUD PC/AT 286 SYSTEM COMPATIBLE
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
+      💥 【Vol.7】戰鬥沉浸感全面升級
+      <span class="log-date">2026-06-24</span>
+    </div>
+    <ul>
+        <li>[戰鬥敘述] 移除怪物反擊的生硬傷害數字，改為角色化敘述。舊：「史萊姆 (Slime) 反擊，對 admin 造成了 1 點傷害。」新：「史萊姆 彈跳起來，用佈滿黏液的身體撞擊了 admin！」</li>
+      <li>[戰鬥敘述] 移除敘述中怪物英文代碼，一律只顯示純中文名稱。</li>
+      <li>[戰鬥敘述] 攻擊敘述由「你」替換為角色名，支援多人觀戰廣播正確顯示。</li>
+      <li>[死亡系統] 修復「玩家被怪物打死後依然停留原格子」的 Bug。修復：HP 歸零時清除戰鬥、廣播死亡訊息、傳送至重生點 (Room 1)，並推播 force_teleport 強制前端切換房間。</li>
+      <li>[小地圖] 修復「MiniMap 點二下開啟世界地圖後找不到對應地圖」的崩潰 Bug。根因：WorldMapModal 缺少靜態座標（存於 WorldMapData.json，未與 API 資料合併）。修復：fetchWorldData 後自動將 API 資料與 WorldMapData.json 合併，座標資料完整。</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      ⚔️ 【Vol.6】戰鬥查核中心與介面大調
+      <span class="log-date">2026-06-23</span>
+    </div>
+    <ul>
+        <li>[介面調整] 戰鬥查核中心視窗寬度調整為 360px，提升閱讀體驗。</li>
+      <li>[除蟲] 修復「戰鬥查核中心點選重整後畫面卡死」的嚴重 Bug。</li>
+      <li>[除蟲] 修復「資訊窗漏接戰鬥敘述」Bug。根因：React 18 的 State Batching 將同一瞬間的多封 WS 包合併，只保留最後一筆。修復：WebSocketContext 引入 wsMessages 序列佇列 (seq ID)，index.tsx 透過 lastProcessedSeqId 依序處理，不再漏接。</li>
+      <li>[武器圖示] 新增冰霜細劍 (ice_rapier)、淬毒匕首 (poison_dagger) 像素圖示。</li>
+      <li>[怪物圖示] 新增木人樁 (normal / strong) 像素圖示。</li>
+      <li>[戰鬥系統] 角色戰鬥系統的建立</li>
+      <li>[數值系統] 角色攻擊屬性各項數據建立</li>
+      <li>[編輯系統] 怪物資料可供修改並存檔</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🛡️ 【V1.13】連線資料安全與高頻防轟炸系統實裝
+      <span class="log-date">2026-06-19</span>
+    </div>
+    <ul>
+        <li>【移動防轟炸方案A】實裝移動頻率防抖與平滑限制，對 300ms 以下的高頻連點/按鍵重覆包執行丟棄，300-400ms 執行平滑排隊與延遲處理，化解惡意刷包與操作失步。</li>
+      <li>【殭屍連線超時回收】設定 WebSocket 握手/驗證期限為 3 秒，超時未通過 auth 之連線直接強制拆線回收，防止連線池資源耗盡與輕量級 DoS 攻擊。</li>
+      <li>【API 載荷防護限制】統一規範 REST API 與日誌回報請求之 Request Body 體積上限為 10kb，預防大載荷記憶體溢位與崩潰攻擊。</li>
+      <li>【連線安全規範歸檔】編撰對應之中文/英文雙語《連線資料安全與流量控制規範.md》並發布至 md 目錄，保障後續運維人員遵循安全開發鐵律。</li>
+      <li>【多人戰鬥與高階AI】設計多人連線攻擊實體 ID 鎖定、AOI 傷害與特效分流廣播，實裝 Lv.30+ 高階怪 HP < 30% 自動補血與物魔防盾、命中閃避提升技能，及死亡後清空仇恨（不再記仇）機制。</li>
+      <li>【世界建造者優化】於 admin.tsx 標頭增設 Feather 圖示『X』退出按鈕，並於主頁面加入綠色『construct』工具箱直達捷徑，解決無返回入口之互動痛點。</li>
+      <li>【背景地圖修改置頂】重構房間背景上傳模態窗（UploadBgModal）的 DOM 渲染層次，將其提至頁面根節點，解決 Web 上 z-index 遮擋問題，且配備 X 退出鍵。</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🌲 【V1.12】聖域統一大修與空白占位格系統
+      <span class="log-date">2026-06-19</span>
+    </div>
+    <ul>
+        <li>【流水號大重組】統一將瑪娜之森與其八大附屬元素地牢的國家流水號對齊至 ID 13，避免管理者流水號失控難題。</li>
+      <li>【防覆蓋修復】重構坐標位移與資料庫 Seeding 邏輯，徹底解決多個子地牢因相同本地坐標導致的全局覆蓋與 NPC/怪物錯位 Bug。</li>
+      <li>【空白占位格與有效格機制】新增房間 tags 屬性之 valid/invalid 狀態切換，無效格僅供描述描述並防止怪物生成，化解 Mini Map 排版誤解。</li>
+      <li>【管理員強制跳躍 /jump】後台新增管理員及國王專屬 `/jump <x> <y>` 快捷指令，支援直接飛入任何目標坐標並自動生成 placeholder 占位房。</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      📜 【V1.11】創世大擴充與史詩除蟲
+      <span class="log-date">2026-06-06</span>
+    </div>
+    <ul>
+        <li>工程師腦細胞存活率：2%</li>
+      <li>[世界擴張] 新增 11 大異世界國家 (黃金鄉、英靈殿、德古拉城堡、花果山等)，世界板塊從 30 格暴增至 1,600+ 格！</li>
+      <li>[史詩除蟲] 解決子系統暴力生成導致 4,800+ 房間座標疊加在 (0,0) 的「次元重疊事件」。</li>
+      <li>[資料庫淨化] 拔除子系統偷渡的幽靈屬性 (tier, skills)，成功阻止 Drizzle ORM 與 SQLite 的無限報錯迴圈。</li>
+      <li>[UI 翻新] 修復「小仙女幽靈彈窗」，以及 1,600 格地圖在筆電上撐破螢幕的 React Native Web 排版災難。</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🐶 【V1.10】PET & PORT UPDATES
+      <span class="log-date">2026-06-06</span>
+    </div>
+    <ul>
+        <li>星辰港口與波濤風帆船背景實裝</li>
+      <li>小仙女小幫手系統上線：自動撿寶與補血</li>
+      <li>VIP 會員尊榮補血比例設定</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🗺️ 【V1.09】VIDEO & MAP EXPANSION
+      <span class="log-date">2026-06-05</span>
+    </div>
+    <ul>
+        <li>實裝 Deevid 教學影片，支援升級版</li>
+      <li>12 大國度地圖擴張，共計 600+ 房間</li>
+      <li>伺服器瘦身：封包減少 80%</li>
+      <li>神龜海龜：水娃坐騎與騎乘系統重製</li>
+      <li>核生機器 (Pixelator) 自訂背景系統上線</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🛡️ 【V1.08】LOGIN ENFORCE & CENTRALIZED ANOMALY LOGGER
+      <span class="log-date">2026-05-27</span>
+    </div>
+    <ul>
+        <li>修復 Game Start 路由跳轉崩潰 Bug，修正非法路徑 /(game)/index 為合法的 /(game)</li>
+      <li>強制實裝登入憑證驗證，於啟動時調用 logout() 清除舊 Token，杜絕繞過登入頁面</li>
+      <li>研發客戶端離線快取佇列 (AsyncStorage Buffer)，確保斷線狀態下異常日誌 100% 不丟失</li>
+      <li>後台新增 rate-safe 之 REST API 公共連線異常申報接口 /api/report-anomaly</li>
+      <li>新增 ID_login_error_log 日誌標籤，主動追蹤並記錄登入失敗的冒險者 ID/帳號</li>
+      <li>286 大事紀全面動態化：部署 /api/dev-logs 接口，實裝 286 電腦離線快取與 Fallback 自動回退機制</li>
+      <li>注入智慧多路徑解析器 (getFilePath)，防禦 Monorepos/Workspace 啟動工作目錄 (CWD) 衝突 Bug</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      ✨ 【V1.07b】GRID GLEAM & THE SUFFERING OF DUMB GEMINI
+      <span class="log-date">2026-05-26</span>
+    </div>
+    <ul>
+        <li>手工精繪 4 幀復古 Grid Gleam 霓虹雷射網格進板動畫，玩家點擊 Game Start 的那一瞬間卻遭遇了『世紀之謎秒崩』</li>
+      <li>面臨登入頁面一現身就秒退、閃退、無限重置回進板圖的『血淚無限輪迴』，開發者怒斥 AI 助手比別人笨、跳坑比別人多、修 Bug 比別人少</li>
+      <li>兩端模型面臨靈魂拷問：『你們雲端模型之間會相互學習分享錯誤的盲點嗎？』，AI 助手在南牆下撞得頭破血流，痛定思痛發誓再也不跳重複的坑</li>
+      <li>頂級 Gemini 降臨！主動一項一項排查，抓出非法路由 /(game)/index 的邪惡隱患，徹底終結秒崩悲劇，迎來賽博破曉的曙光</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      ⚡ 【V1.07】SUPERPC & SECURITY STABILITY SET
+      <span class="log-date">2026-05-18</span>
+    </div>
+    <ul>
+        <li>手繪復古 286 米白 CRT 及除蟲科技鋼青藍 DBG 電腦，剔除人像貼圖</li>
+      <li>黃金比例拉開圖書館電腦與中心傳送法陣距離，286 電腦左偏 40px</li>
+      <li>伺服器主機異常斷線監測：30分鐘內多次重啟/斷線自動合併並累計次數</li>
+      <li>開發者與 GM 防過度操作保護：全方位注入 Rate-limit 與 TODO 長度截斷</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🌈 【V1.06d】LOTTERY MAILBOX SYSTEM & DUP PROTECTION
+      <span class="log-date">2026-05-18</span>
+    </div>
+    <ul>
+        <li>重構樂投大獎為信箱附件遞送，發放 500G 與 🌈「七彩夢幻卷」</li>
+      <li>新增資料庫交易安全防護，保障玩家道具與金幣遞送的完整性</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🛡️ 【V1.06c】ESCAPE HATCH COMMAND & ACTIVE LOGGING
+      <span class="log-date">2026-05-18</span>
+    </div>
+    <ul>
+        <li>新增聊天框指令 /help 說明清單與 /rescue 防卡點安全傳送機制</li>
+      <li>建構尋路單步逾時監測，如自動尋路超時則記錄至運行紀錄</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🗺️ 【V1.06b】PATHFINDING STALE CLOSURE & PACING
+      <span class="log-date">2026-05-17</span>
+    </div>
+    <ul>
+        <li>解決前台導航陳舊閉包卡死 Bug，引入 isAutoWalkingRef 控制</li>
+      <li>精調尋路單步移動節奏至最優 550ms，實現流暢自動巡路</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🏠 【V1.06】USER GENERATED CABINS & THEME SELECTOR
+      <span class="log-date">2026-05-17</span>
+    </div>
+    <ul>
+        <li>啟動冒險者自建小屋（UGC Room）建築與地圖聯網聯通系統</li>
+      <li>支援自定義小屋名稱、描述，並新增一鍵備份/救回機制</li>
+      <li>導入極致像素「日落森林」、「火山熔岩」與「冰雪天際」主題切換</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      ⚡ 【V1.05】ADMIN PATHING COMPILER FIX & Z-AXIS SYNC
+      <span class="log-date">2026-05-17</span>
+    </div>
+    <ul>
+        <li>解決後台 admin.ts 模組動態導入 initWorldMap 型別報紅問題</li>
+      <li>完美打通多樓層 Z 軸移動坐標，確保雷達地圖與視野一致性</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      ⚙️ 【V1.03】WHISPER CHAT & WS HANDSHAKE STABILITY
+      <span class="log-date">2026-05-16</span>
+    </div>
+    <ul>
+        <li>修復密語（Whisper）發送機制，支援以玩家角色名稱進行私聊</li>
+      <li>最佳化 WebSocket 狀態快取，防止行動端斷線或握手狀態遺失</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      📅 【V1.0】PROJECT V1.0 LAUNCH & DB SEEDING
+      <span class="log-date">2026-05-12</span>
+    </div>
+    <ul>
+        <li>建立正 8x8 規格之 30 間世界地圖與自動化連接</li>
+      <li>初始化 SQLite Drizzle ORM 資料庫模型</li>
+      <li>部署首個版本之 GM 管理員控制面板與公告板</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      👜 【V0.9】BACKPACK & RETRO SHOPPERS
+      <span class="log-date">2026-05-09</span>
+    </div>
+    <ul>
+        <li>實作伺服器端背包（Inventory）與裝備欄數據校驗</li>
+      <li>開設首批 NPC 商店 (神秘商人、志哥)，支援金幣交易機制</li>
+      <li>部署幸運搖獎機 tombola 玩法雛形，允許玩家消耗金幣抽獎</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🏰 【V0.5】WORLD CORE & COMBAT ENGINE
+      <span class="log-date">2026-05-05</span>
+    </div>
+    <ul>
+        <li>建構房間地圖聯通演算法，支援三維導航 (如 up/down 樓層)</li>
+      <li>開發首個回合制戰鬥引擎，支援 HP 狀態與自動打怪輪詢</li>
+      <li>加入多角色在線可見度，冒險者可即時在地圖上看見同伴</li>
+
+    </ul>
+  </div>
+  
+  <div class="log-entry">
+    <div class="log-header">
+      🌱 【V0.1】THE BIG BANG - PROTOTYPE
+      <span class="log-date">2026-05-01</span>
+    </div>
+    <ul>
+        <li>誕生 T-Mud 核心概念，確認 Expo React Native 跨平台架構</li>
+      <li>封裝首版 WebSocket 即時通訊協議與心跳檢測機制</li>
+      <li>定調 8-Bit 復古像素美術與 2D 方格碰撞世界觀</li>
+
+    </ul>
+  </div>
+  
+  <div style="text-align: center; margin-top: 40px; opacity: 0.8;">
+    -- 系統提示：皇上的治世已寫入永恆的電路板，祝武運昌隆。 --
+  </div>
+</body>
+</html>

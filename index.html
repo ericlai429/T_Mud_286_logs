@@ -85,6 +85,18 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.41】iOS PWA STANDALONE, GYRO MOTION PARALLAX & ADMIN MAGIC PEN 1S DRAG
+      <span class="log-date">2026-12-06</span>
+    </div>
+    <ul>
+      <li>【iOS / Android 真・無邊框 PWA 清單與 Safari 矮視窗防壓縮】新增 public/manifest.json（display: standalone）與 192/512 圖示並掛載於 +html.tsx，支援從「加入主畫面」隱藏上下網址與工具列；並針對 710px 以下矮視窗動態收斂 2.5D 視口高度，保證中間對話資訊窗永不遭擠壓。</li>
+      <li>【PWA 手機體感陀螺儀自動解鎖與鏡頭傾斜連動】於 Town0001HD2DScene 加入首次觸控自動請求 iOS 體感權限、devicemotion 重力感測備援與一鍵開啟鈕，並讓 main.js 鏡頭角度即時跟隨手機晃動傾斜產生裸眼 3D 視差。</li>
+      <li>【Admin 專屬 Magic Pen 長按 1 秒任意拖曳與非 Admin 雙重鎖死】於 UIInspector.tsx 與 ui-inspector.js 確立非 Admin 絕對無法觸發之雙重門檻，並以統一 Pointer Events 實作長按 1 秒解鎖自由拖動至畫面任意處（位置持久化於 localStorage）。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.40】#0001 2.5D HD-2D SANCTUARY, GROUND-LOCKED MARBLES, MOONLIGHT & 4 SEASONS
       <span class="log-date">2026-12-06</span>
     </div>

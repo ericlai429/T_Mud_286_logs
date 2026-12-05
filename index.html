@@ -85,6 +85,18 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.48】LINE PUSH RELIABILITY, DB-PERSISTED DAILY REPORT & IN-GAME TRIAL BINDING BANNER
+      <span class="log-date">2026-12-06</span>
+    </div>
+    <ul>
+      <li>【LINE 官方小編戰情推播穩定化改造（防漏發、防重複、自動重試）】socialNotifier.ts 全面升級：HTTP 逾時由 5 秒拉長至 10 秒並加入 2 次指數退避重試（1s／2.5s），429 額度滿載或 401/403 失敗時自動寫入 system_diagnostics (SOCIAL_NOTIFY_FAIL) 供管理員一鍵追查。</li>
+      <li>【每日 23:55 戰報 DB 持久化 ＋ 隔日早晨自動補發 ＋ 納入社群轉介紹訪客】改以資料庫記錄每日送達狀態（SOCIAL_DAILY_SENT），徹底根治主機重啟導致 23:55 漏發或重複發送問題（若昨夜漏發則於隔日 00:00~09:00 自動補發 1 次）；戰報正文新增「外部訪客與社群轉介紹」區塊，同步彙報陌生訪客數、訪客公佈欄留言與各社群來源分佈。</li>
+      <li>【試玩旅人遊戲內常駐轉正提醒條】於遊戲主畫面右上角為 role=trial 試玩玩家顯示「旅人試玩中 | 點擊古書綁定領100G」極簡暗紅提示條，點擊直開神祕古書完成原地轉正。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.47】#0001 2.5D CRIMSON GRIMOIRE, GUARDED ONE-CLICK TRIAL & SLIDING JWT AUTO-REFRESH
       <span class="log-date">2026-12-06</span>
     </div>

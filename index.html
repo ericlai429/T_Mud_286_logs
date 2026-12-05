@@ -85,6 +85,17 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.44】#0001 2.5D ORIENTATION-SWITCH WEBGL RECOVERY & 2D BLEED-THROUGH FIX
+      <span class="log-date">2026-12-06</span>
+    </div>
+    <ul>
+      <li>【根治手機直／橫向反覆旋轉造成 2.5D 主城畫面掉失與 2D 舊圖滲漏 Bug】iOS 旋轉動畫期間會連續觸發 resize 造成 HalfFloat FBO 頻繁重建並誘發 webglcontextlost，使透明 iframe 露出底層舊版 2D 圖（room_1_bg_cleaned_perfect.webp）。</li>
+      <li>【防抖合併 FBO 重建 ＋ Context Lost 自動秒級復原】於 main.js 加入 24px 異常視口攔截、90ms/240ms 旋轉防抖與 webglcontextlost／restored 安全接管及 render() 容錯備援；同時於 Town0001HD2DScene 移除底層 2D 滲漏圖並實作 900ms 失聯自動重載 iframe 守護。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.43】MINI4 MAID VOICE OPENAI TTS PROXY, CUSTOM FAIRY SPEECH & BGM AUDIO DUCKING
       <span class="log-date">2026-12-06</span>
     </div>

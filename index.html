@@ -85,6 +85,18 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.43】MINI4 MAID VOICE OPENAI TTS PROXY, CUSTOM FAIRY SPEECH & BGM AUDIO DUCKING
+      <span class="log-date">2026-12-06</span>
+    </div>
+    <ul>
+      <li>【Mini4 女僕語音 OpenAI /v1/audio/speech 雙協議代理上線】api-server/src/routes/audio.ts 全面對接 http://192.168.10.150:5000/v1/audio/speech（並相容 host.docker.internal:5000 與舊版 :9905），本機跨網段測試時自動轉發 https://fun.t-mud.party/api/audio/tts，回傳 MP3 即時語音串流。</li>
+      <li>【小仙女即時語音設定、自訂台詞朗讀與迎賓觸發】FairySettingsModal 新增智能女僕語音包開關、多聲線選擇（alloy／nova／shimmer）、0.8x～1.3x 語速調整與自訂台詞輸入框（「🔊 立即唸出這句台詞」），並於進城首次點擊、雙擊小仙女及儲存設定時主動發聲。</li>
+      <li>【背景音樂智能閃避（Audio Ducking）與人聲清晰增益】AudioContext 與 maidVoice 連動，女僕開口說話時自動平滑壓低遊戲背景 MP3 音量至 14%（上限 8%），並透過 Web Audio GainNode（1.75x＋動態壓限）確保人聲清澈不被背景音樂蓋過。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.42】PWA ONE-FINGER CAMERA ORBIT & DEEPER GYRO PARALLAX
       <span class="log-date">2026-12-06</span>
     </div>

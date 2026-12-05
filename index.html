@@ -85,6 +85,19 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.40】#0001 2.5D HD-2D SANCTUARY, GROUND-LOCKED MARBLES, MOONLIGHT & 4 SEASONS
+      <span class="log-date">2026-12-06</span>
+    </div>
+    <ul>
+      <li>【#0001 2.5D HD-2D 聖樹主城全面上線與無邊際夜色優化】預設全服啟用 Three.js HD-2D 立體主城，跟隨台北時間（UTC+8）自動切換晨晝昏夜；擴展 220x220 無縫外圍草地與 54x19.2 遠景天幕並降低遠景霧氣，確保遠方世界樹清澈銳利；支援空地滑鼠拖曳／中鍵滾輪縮放與雙擊復位，徹底隔離外層視窗防橫移跳動。</li>
+      <li>【純即時 24 小時玩家連線追蹤（零靜態快照）】全面拔除 board.ts 靜態快照與補齊假人數邏輯，改由 PostgreSQL connection_logs 即時聚合 24h 動態活躍、新註冊與連線次數，並透過 WS admin_users_live_update 與 10 秒心跳自動更新管理後台。</li>
+      <li>【4 顆 3D 貼地英雄彈珠＋360° 智能瞄線＋真實 3D 模型逐點定位器】4 位英雄彈珠嚴格鎖定 y=0 貼地滾動推擠並修正桌面 CSS 縮放座標偏移，支持 360° 全方向拉集放與地面反射／撞擊預測瞄線；後台「上帝視角」升級為真實 2.5D 3D 模型立體編輯器（5 組視角＋地面射線逐點落釘與頂點拖曳＋6 處地標自動貼齊）。</li>
+      <li>【天上月光亮度 0～10 檔拉 Bar ＋ 螢火蟲草地照明 ＋ 春夏秋冬全體四季切換】新增全服即時熱調控制：Admin 可自由調整「黑夜整體視野・天上月光亮度（0～10 檔）」、「空中螢火蟲 10 檔（含 4 盞草地點光源與 6 處柔光暈）」及「自動／春／夏／秋／冬」四季生態即時推播全體線上玩家；同步優化小金豬／雙光柱／30px 小仙女零重疊佈局與 Maid Voice 86 卷斷線續傳打包工具。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.30】#0001 CROSS-REALM LIVE ANALYTICS, LINE SAVER DAILY REPORT & VERCEL 286 AUTO-SYNC
       <span class="log-date">2026-11-22</span>
     </div>

@@ -85,6 +85,18 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.46】SOCIAL REFERRAL VISITOR FOOTPRINT TRACKING, DB-PERSISTENT ANALYTICS & WAF-PROTECTED GUEST BOARD
+      <span class="log-date">2026-12-06</span>
+    </div>
+    <ul>
+      <li>【陌生訪客與社群軟體轉介紹足跡正規持久化（重啟零遺失）】PostgreSQL connection_logs 自動遷移擴充 visitor_id、referer、referrer_source、is_bot 欄位；前端新增 visitorTracker.ts 鎖存最初 document.referrer、UTM/Click ID 與跨重整穩定訪客識別碼（vis_xxxxxxxx），並由後端整合社群 App 內建瀏覽器 UA（LINE／Facebook／Instagram／Threads／Discord／Telegram）與預覽爬蟲判定即時寫庫，伺服器不定時重啟後亦由資料庫 0 秒還原活躍訪客與來源足跡。</li>
+      <li>【數據大盤全面升級：新增「訪客足跡」分頁與社群轉介紹分佈】修正 app.ts 把已登入帳號誤記為 web_visitor 的問題，並於 BoardModal 數據大盤新增「訪客足跡」頁籤、轉介紹來源徽章列與「隱藏預覽爬蟲」開關，清楚記錄每位未註冊陌生訪客的專屬 ID、進站次數、公佈欄留言數與後續註冊轉換軌跡。</li>
+      <li>【開放未註冊／未創角登入者安全留言 ＋ WAF 級惡意程式碼攔截器】於登入大廳（login.tsx）與創角頁（create-character.tsx）加入「📢 城鎮公佈欄（免註冊瀏覽／訪客留言）」入口，並將 bulletin_board.character_id 改為可空外鍵＋visitor_id 記錄；全面掛載 contentSecurity.ts 嚴格攔截 XSS／HTML／Script 標籤、DOM 事件屬性、javascript: 危險協定、SQL Injection、Shell 命令注入、SSTI 與冒充管理員暱稱，搭配訪客發言節流與 SECURITY_WAF 稽核日誌，兼顧互動開放性與系統安全。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.45】0MS BUILT-IN MAID VOICE PACK & FAST-FAIL DYNAMIC TTS
       <span class="log-date">2026-12-06</span>
     </div>

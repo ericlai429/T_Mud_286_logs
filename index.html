@@ -85,6 +85,17 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.45】0MS BUILT-IN MAID VOICE PACK & FAST-FAIL DYNAMIC TTS
+      <span class="log-date">2026-12-06</span>
+    </div>
+    <ul>
+      <li>【內建前端 0ms 靜態女僕語音包（離線預烘培 13 句）】以 Maid K2-3481 模型預先合成迎賓問候、設定儲存、4 句常用預設與 6 句戰鬥沙盒碎碎念為 PCM_16 WAV（public/maid_voice_pack/），命中內建台詞即於前端 0ms 零等待直接播放，完全不耗線上 TTS 算力與網路等待。</li>
+      <li>【即時輸入文字動態 TTS 極速分流】僅在輸入全新自訂台詞時才呼叫後端 /api/audio/tts，並將多節點並發探測收斂為單次 1.2 秒極速失敗與防迴圈代轉（3.5 秒上限），徹底消除冗長等待。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.44】#0001 2.5D ORIENTATION-SWITCH WEBGL RECOVERY & 2D BLEED-THROUGH FIX
       <span class="log-date">2026-12-06</span>
     </div>

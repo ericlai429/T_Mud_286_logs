@@ -85,6 +85,18 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.47】#0001 2.5D CRIMSON GRIMOIRE, GUARDED ONE-CLICK TRIAL & SLIDING JWT AUTO-REFRESH
+      <span class="log-date">2026-12-06</span>
+    </div>
+    <ul>
+      <li>【#0001 主城 2.5D 泛暗紅光發光「神祕古書」實裝上線】於 town0001_props.js 新增黑曜石講台、懸浮 V 型攤開古籍、暗紅符文羊皮紙紋理、脈動暗紅點光源與上升微塵粒子，同步整合 3D 投影點擊熱區與 2D 回退按鈕；開啟 GrimoireModal 提供「遊玩方向問題系統（5 大進化方向即時投票＋機制多選＋WAF 建言箱持久化於 grimoire_feedback 表）」、「新人 4 步導覽」與「靈魂契約」三大頁籤。</li>
+      <li>【帶 4 大護欄的一鍵旅人試玩 ＋ 古書原地一鍵轉正綁定】於 login.tsx 新增「一鍵進城試玩（3 秒開玩）」呼叫 POST /api/auth/trial（護欄 1 延後發放小屋與 100G、護欄 2 同 IP 每小時限 2 次且同 visitorId 重用、護欄 3 啟動 7 天未轉正自動回收排程、護欄 4 於神祕古書靈魂契約呼叫 POST /api/auth/bind-trial 原地無損升級正式帳號並補建專屬冒險小屋與發放 100G 啟動資金信件）。</li>
+      <li>【防重啟誤登出 ＋ 7 天 JWT 滑動自動續期】修正 AuthContext.tsx 改以 /api/auth/me 驗證憑證，主機重啟／部署遇 502/503/504 保留 Token 絕不誤踢玩家；後端新增 maybeRefreshToken() 與 POST /api/auth/refresh，剩餘效期低於 3 天自動無感換發全新 7 天 JWT，並搭配 6 小時背景續期守護。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.46】SOCIAL REFERRAL VISITOR FOOTPRINT TRACKING, DB-PERSISTENT ANALYTICS & WAF-PROTECTED GUEST BOARD
       <span class="log-date">2026-12-06</span>
     </div>

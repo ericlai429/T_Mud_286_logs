@@ -85,6 +85,18 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.53】#0001 DEEP WELL & FIREFLIES, 0MS 3D EQUIPMENT SHOWCASE, DECOUPLED REMOTE WEATHER & DAYTIME RAINBOW
+      <span class="log-date">2026-12-07</span>
+    </div>
+    <ul>
+      <li>【#0001 黑色深井重塑與螢光點綴 ＋ 裝備欄 3D 展示 0ms 預熱秒開】將 #0001 主城石井修正為真實中空黑色深井並於井口加入零星緩緩升起的場景螢光微粒；於 hero_showcase.html 與 ClassPaperDoll.tsx 實作單例預熱與 Keep-Alive 休眠機制，關閉裝備欄時 paused=1 零 GPU 負載、打開時 0ms 秒開並預快取 4 位主角微體素模型。</li>
+      <li>【Admin 遠端日夜時刻／獨立雨雪分離 ＋ 清除重複選單與去快取全服同步】將 townVisualMode.ts、Town0001VisualControlCard.tsx、admin.ts、gameServer.ts、Town0001HD2DScene.tsx 與 main.js 拆分為獨立「🕒 日夜時刻（自動台北時刻／白晝／黃昏／黑夜）」與「🌦️ 獨立雨雪（晴朗／下雨／下雪）」，移除重複出現 3 次的遠端選單 BUG；黑夜可自由下雪或下雨、白天也可下雨，並修正黑夜下雨天空變亮灰的著色問題；移除後端記憶體舊快取改為直讀 PostgreSQL 並加入 tmud_hd2d_ready 握手重推，確保全服玩家同步且無熱重載殘留態。</li>
+      <li>【白天下雨雙層光譜彩虹 ＋ M4 足跡統計節流與持久化確認】於 environment.js 天空著色器實作白天雨景雙層光譜彩虹弧（主虹＋淡副虹），白天開雨自動浮現於世界聖樹天際、入夜或雨停自動淡出；完成 M4 每日登入足跡與 60 秒節流優化（BUG-037），並確認所有註冊玩家留言、投票與古書問卷紀錄皆穩定持久化於 PostgreSQL pg-data Volume，不因主機重構遺失。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.52】CLASSIC RPG SHOP UX, GRID-GLEAM 3D EQUIPMENT SHOWCASE, LANDSCAPE SPLIT D, 45/35 FPS POWER LAW & GRIMOIRE RECORD FIX
       <span class="log-date">2026-12-07</span>
     </div>

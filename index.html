@@ -85,6 +85,17 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.49】DAU VS EVENTS DUAL-BAR ANALYTICS CHART & #0001 WINTER SNOW WHITEOUT FIX
+      <span class="log-date">2026-12-07</span>
+    </div>
+    <ul>
+      <li>【數據大盤趨勢圖升級：並排／單獨切換「獨立人數 (DAU)」vs「總連線事件數」】於 board.ts 補齊 24h／7d／30d／12m 全週期去重獨立人數（uniqueVisitors，跨裝置依帳號與 visitor_id 精準去重），並於 BoardModal.tsx 加入「並排比較（獨立 vs 事件）／獨立人數 (DAU)／總連線事件」三模式切換、雙比例尺並排柱狀圖與當期峰值獨立人數摘要，徹底消除單人反覆重連造成人數膨脹的視覺誤判。</li>
+      <li>【修復 #0001 冬季日間白霧過曝（Snow Bloom Whiteout）】調整 wind.js 3D 雪地 PBR 線性反照率（0.92~1.03 → 0.56~0.74）與覆蓋上限、收斂 aethelgard_layers.js 遠景聖樹積雪覆蓋率（0.94 → 0.68），並於 postprocessing.js／environment.js／main.js 加入冬季日間自適應抗白霧保護（拉高 UnrealBloomPass 閾值至 1.12+、收斂神光與強日照曝光、減輕冬季晴日霧氣密度），讓冬日雪景清澈銳利不泛白霧。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.48】LINE PUSH RELIABILITY, DB-PERSISTED DAILY REPORT & IN-GAME TRIAL BINDING BANNER
       <span class="log-date">2026-12-06</span>
     </div>

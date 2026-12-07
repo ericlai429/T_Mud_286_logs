@@ -85,6 +85,19 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.50】IPHONE 8/MINI~18 PRO MAX ADAPTIVE LANDSCAPE, DYNAMIC ISLAND SAFE AREA, PIXEL-GLASS DRAWER & ANTI-SELECT SHIELD
+      <span class="log-date">2026-12-07</span>
+    </div>
+    <ul>
+      <li>【根治頻繁直／橫切換跳版與 NB 高 DPI 比例失真】重構 MobileSimulator.tsx v3.3，涵蓋 iPhone 8 / SE、獨立 iPhone 12/13 mini（瀏海）、iPhone X~14、iPhone 14 Pro ~ 18 Pro Max（動態島）共 10 款真實機型；真實手機直橫向統一 100dvh 滿版透傳、零 Unmount 重載 2.5D 場景；NB 開發環境外框與 1:1 內框分離並自動等比縮放，附機型下拉選單、直橫翻轉、實體動態島／瀏海遮罩開關，並於對話窗右下角固定顯示 8px 對應機型尺寸浮水印。</li>
+      <li>【全世代橫向寬銀幕 BG ＋ 8-Bit 像素顆粒感毛玻璃戰情抽屜 ＋ 動態島／瀏海全域避讓】新增 useEffectiveSafeInsets()（同時支援 NB 模擬與 iOS Safari/PWA CSS env(safe-area-inset-*)）與 useEffectiveViewport()；橫向遊玩 BG 全幅滿版無黑邊、右側浮動半透明像素顆粒感毛玻璃戰情抽屜（12px 毛玻璃＋像素點陣紋理＋四角金黑像素角釘＋左緣點狀齒邊＋一鍵「收合／戰情」），全數 HUD、登入頁、管理員頁與 BoardModal／StatusModal／SettingsModal／MailboxModal／GrimoireModal／MakeRoomStudioModal 皆精準避讓動態島與瀏海。</li>
+      <li>【全域防誤觸圈選文字 ＋ 防炸框彈性結構 ＋ Magic Pen 內嵌對話列 ＋ 待機抗抖動與女僕離線語音備援】於 +html.tsx 加入全域 user-select: none（僅保留輸入框可選字）根治連點方向鍵／拖曳小仙女反白文字；對話分頁列與管理員分頁改為橫向可捲動防炸框；Magic Pen 面積縮小 1/2 改置於對話欄「私訊」右側並嚴格限定 Admin 可見可用；Town0001HD2DScene 與 parallax.js 加入 1.4° 陀螺儀死區、萬向鎖突變防抖與 ≤2px 微幅 resize 濾波根治待機抖動；maidVoice.ts 補齊 Mini4 離線時瀏覽器台灣女聲即時備援與 tmud.aipt.training 遠端代轉。</li>
+      <li>【小金豬彈珠撞擊 BTC 即時市價彈出 ＋ MiniMap 高對比連通橋 ＋ 沙盒動態島修復 ＋ 數據大盤秒開優化】後端新增 GET /api/market/btc（多交易所備援＋10 秒快取），#0001 彈珠撞擊小金豬時向上彈出約 100px 寬、沙盒戰鬥傷害柔化透明字型之 BTC/USD 即時市價（停留 10 秒、每 10 秒限觸發 1 次）；MiniMap 加寬格間距並強化亮金色「- / |」發光連通橋；修復 CombatSandboxModal 動態島遮擋與窄螢幕標頭裁切；優化 BoardModal 與 /api/board/analytics 改採 Stale-While-Revalidate 與單飛去重，徹底消除重複 force=1 查詢導致的異常等待。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.49】DAU VS EVENTS DUAL-BAR ANALYTICS CHART & #0001 WINTER SNOW WHITEOUT FIX
       <span class="log-date">2026-12-07</span>
     </div>

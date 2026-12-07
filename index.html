@@ -85,6 +85,19 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.52】CLASSIC RPG SHOP UX, GRID-GLEAM 3D EQUIPMENT SHOWCASE, LANDSCAPE SPLIT D, 45/35 FPS POWER LAW & GRIMOIRE RECORD FIX
+      <span class="log-date">2026-12-07</span>
+    </div>
+    <ul>
+      <li>【古典 RPG 道具店與任務介面重製 ＋ 逐光微格 4 位主角 2 頭身 3D 精雕與裝備欄互動展示】重寫 MysteryMerchantModal 與 QuestModal 為深木古銅金經典 RPG 清單＋底部 NPC 對話框並移除屋簷浮動膠囊；依 2D 原畫重塑亞瑟騎士、梅林法師、希爾薇遊俠（含展翅白頭鷹）與菲歐娜牧師（背後金紋大十字架）3D 微體素模型，並套用至裝備欄中央 3D 展示格（hero_showcase.html），支援隨機站立擺動姿勢與左右按鈕／滑動切換 4 位主角。</li>
+      <li>【#0001 Keep-Alive 0ms 瞬切預熱 ＋ 彈珠待機動能 +2 檔次 ＋ 秒變暈暈人 ＋ BTC 座標鎖定黑影】離開 #0001 時改採 Keep-Alive 0% GPU 休眠（他圖待命 1.2s 背景預熱），回城 0ms 瞬開；改寫 iOS 體感授權為「建議啟用3D動態背景功能」持久化記憶不重複詢問；待機彈珠彈射動能與滑行距離提升 +2 檔次、哥布林踢飛後 0.75~1.25 秒即快速冒煙變身暈暈人；BTC 市價彈窗加上四向黑描邊陰影並原地鎖定不飄動；2D 巡邏小麥 NPC 暫停主動登場。</li>
+      <li>【橫向方案 D 雙欄不重疊 ＋ 手機防輸入放大與直橫防切版 ＋ Board 捲動隔離 ＋ 神祕古書問卷持久化】實作橫向嚴格左右雙欄（左欄完整 contain 原畫、右欄獨立操作）；全域鎖定手機輸入框 ≥16px 與 visualViewport 同步防放大裁切；BoardModal 表單移入 FlatList 頂部並加上 pan-y／contain 隔離；修復神祕古書 /api/grimoire/overview &amp; submit 完整儲存機制並新增「📜 我的古書問卷紀錄」顯示卡。</li>
+      <li>【寫入全域 45/35 FPS 節能最高鐵律 ＋ 生影 ROG G14 雙風扇溫控】於 .agents/AGENTS.md 與 md/rules.md 寫入桌機 ≤45 FPS／手機 ≤35 FPS 省電上限與手機 UI 四象限自檢閘門（涵蓋 Dungeon3DRenderer、NarakuDoomBunkerEngine 與 town0001_hd2d），並於本機整合生影 ATKACPI 雙風扇控溫與安全防護。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.51】#0001 MYSTERY GOBLIN MERCHANT HOUSE, CHIBI HERO MARBLE TRANSFORM, REAL GLASS MARBLE SFX & PERSONAL QUESTS
       <span class="log-date">2026-12-07</span>
     </div>

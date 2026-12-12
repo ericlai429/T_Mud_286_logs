@@ -85,6 +85,18 @@
   </div>
   <div class="log-entry">
     <div class="log-header">
+      【V8.56】#0001 INDEPENDENT CHRISTMAS TREE LIGHTS (STARBURST GLOW), ROOM COMBAT ISOLATION & #0001 RETURN BLACK-SCREEN FIX
+      <span class="log-date">2026-12-13</span>
+    </div>
+    <ul>
+      <li>【#0001 城內樹木與世界聖樹聖誕燈獨立特效 ＋ 全服即時同步】於管理員設定頁（Town0001VisualControlCard）季節區塊新增「🎄 聖誕節」獨立開關，打通 townVisualMode.ts、admin.ts、gameServer.ts、WebSocketContext 與 Town0001HD2DScene 全鏈路持久化與 WebSocket 全服即時廣播；可自由疊加任意季節、日夜時刻與晴／雨／雪氣候，並加入舊版後端欄位防呆提示。</li>
+      <li>【聖誕彩燈星芒光暈升級 ＋ 世界聖樹視差對齊】於 vegetation.js 以輕量 InstancedMesh 彩燈泡結合 64×64 徑向星芒柔光 Points（AdditiveBlending、toneMapped=false、零額外動態光源、嚴守 45/35 FPS 省電規範），為城內 14 棵樹與世界聖樹（掛入 wtGroup 修正 hybrid 視差）掛上紅／金／綠／藍／橘／粉 6 色聖誕燈，依錯開相位緩緩輪流明滅閃爍；同步重建本機 9901 Docker 閘道容器並保留 doom_gateway:9902 零衝突。</li>
+      <li>【戰鬥廣播精準房間隔離 ＋ 返回 #0001 防黑屏修正】修正戰鬥廣播隔離至精準房間 ID 避免跨房干擾，並修復玩家離開後返回 #0001 主城時偶發黑屏問題（Commit 5ae56a4）。</li>
+    </ul>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-header">
       【V8.55】T_MUD MONSTER FORGE WEBUI PROTOTYPE, 450PX 2.5D/3D TEXT-TO-MONSTER, AUTO-RIG, WINDOWS KIT & LOCAL MCP
       <span class="log-date">2026-12-12</span>
     </div>
